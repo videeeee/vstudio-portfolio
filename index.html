@@ -642,6 +642,7 @@ section[id],.proj[id]{scroll-margin-top:92px;}
 }
 
 .asset-grid{display:grid;gap:clamp(10px,1.5vw,18px);}
+.ag-1{grid-template-columns:minmax(0,560px);}
 .ag-2{grid-template-columns:repeat(2,1fr);}
 .ag-3{grid-template-columns:repeat(3,1fr);}
 .ag-4{grid-template-columns:repeat(4,1fr);}
@@ -743,7 +744,7 @@ section[id],.proj[id]{scroll-margin-top:92px;}
 @media(max-width:560px){.services-grid{grid-template-columns:1fr;}}
 
 /* ── CONTACT / FOOTER ───────────────────── */
-.contact{padding:clamp(80px,14vh,150px) var(--pad) clamp(96px,15vh,150px);}
+.contact{padding:clamp(76px,12vh,136px) var(--pad) clamp(48px,7vh,76px);}
 .contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:end;}
 .contact-left h2{font-family:var(--font-tall);font-weight:700;text-transform:uppercase;font-size:clamp(54px,8.6vw,122px);line-height:0.90;letter-spacing:-0.015em;color:var(--navy);}
 .contact-left h2 em{font-style:italic;color:var(--cherry);}
@@ -756,11 +757,56 @@ section[id],.proj[id]{scroll-margin-top:92px;}
 .c-link:hover{color:var(--navy);}
 .c-link .c-arr{opacity:0.4;transition:0.2s;}
 .c-link:hover .c-arr{opacity:1;transform:translateX(3px);color:var(--cherry);}
-.c-primary{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;padding:14px 28px;border-radius:999px;background:var(--navy);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.28);box-shadow:inset 0 1px 0 rgba(255,255,255,0.32),0 14px 32px rgba(22,43,91,0.22);color:var(--bg);margin-top:14px;transition:background 0.25s,transform 0.25s;}
+.c-primary{display:inline-flex;align-items:center;gap:12px;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;padding:14px 28px;border-radius:999px;background:var(--navy);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.28);box-shadow:inset 0 1px 0 rgba(255,255,255,0.32),0 14px 32px rgba(22,43,91,0.22);color:var(--bg);transition:background 0.25s,transform 0.25s;text-decoration:none;}
 .c-primary:hover{background:var(--cherry);transform:translateY(-1px);}
+.c-block .c-primary{margin-top:14px;}
 @media(max-width:820px){.contact-inner{grid-template-columns:1fr;gap:48px;}}
-.footer-bottom{margin-top:clamp(48px,8vh,80px);padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-light);flex-wrap:wrap;gap:10px;}
-@media(min-width:901px){.footer-bottom{padding-right:clamp(130px,12vw,170px);}}
+
+/* Interactive Enlarged Goodbye Stage */
+.contact-finale{
+  margin-top:clamp(44px,7vh,76px);
+  padding:clamp(24px,3.6vw,44px) clamp(22px,4vw,52px);
+  border-radius:28px;
+  border:1px solid rgba(255,255,255,0.82);
+  background:linear-gradient(135deg,rgba(255,255,255,0.58) 0%,rgba(226,242,255,0.48) 100%);
+  backdrop-filter:blur(26px) saturate(175%);-webkit-backdrop-filter:blur(26px) saturate(175%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,0.92),0 20px 50px rgba(22,43,91,0.08);
+  display:grid;grid-template-columns:1.1fr auto;gap:clamp(20px,4vw,56px);align-items:center;
+}
+.cf-copy{display:flex;flex-direction:column;align-items:flex-start;gap:12px;}
+.cf-eyebrow{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;
+  background:var(--sky);color:var(--navy);border:1px solid rgba(22,43,91,0.16);
+  font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;
+}
+.cf-title{
+  font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3.4vw,44px);line-height:1.12;color:var(--navy);
+  letter-spacing:-0.02em;
+}
+.cf-title em{font-family:var(--font-script);font-style:normal;font-size:1.25em;color:var(--cherry);padding-left:4px;}
+.cf-sub{font-size:14.5px;line-height:1.62;color:var(--ink-mid);max-width:44ch;}
+.cf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px;}
+.cf-wave-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;
+  background:rgba(255,255,255,0.78);border:1.5px solid rgba(22,43,91,0.22);
+  color:var(--navy);font-family:var(--font-ui);font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  cursor:pointer;transition:transform 0.25s var(--ease),background 0.25s,border-color 0.25s,color 0.25s;
+}
+.cf-wave-btn:hover,.cf-wave-btn.is-lit{
+  background:var(--sky);border-color:var(--cherry);color:var(--cherry);transform:translateY(-2px);
+}
+.contact-char-spacer{
+  width:min(clamp(210px,22vw,300px),34vh);
+  aspect-ratio:3/4;
+  position:relative;
+}
+@media(max-width:820px){
+  .contact-finale{grid-template-columns:1fr;text-align:center;justify-items:center;padding:28px 20px 24px;}
+  .contact-char-spacer{order:-1;width:clamp(175px,48vw,230px);}
+  .cf-copy{align-items:center;}
+  .cf-actions{justify-content:center;}
+}
+.footer-bottom{margin-top:clamp(36px,6vh,60px);padding-top:26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-light);flex-wrap:wrap;gap:10px;}
 .footer-mark{font-family:var(--font-brand);font-style:italic;font-weight:400;font-size:16px;color:var(--ink-mid);}
 
 /* ── Transparent asset background helpers ── */
@@ -804,7 +850,6 @@ section[id],.proj[id]{scroll-margin-top:92px;}
   .sec-head{align-items:flex-start;gap:12px;flex-wrap:wrap;}
   .sec-count{font-size:10px;}
   .c-link{overflow-wrap:anywhere;}
-  .contact{padding-bottom:190px;}
 }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E✦%3C/text%3E%3C/svg%3E">
@@ -974,31 +1019,21 @@ section[id],.proj[id]{scroll-margin-top:92px;}
         </div>
       </div>
       <div class="asset-section">
-        <div class="asset-section-label">Logo — 3D Renders</div>
-        <div class="asset-grid ag-2">
-          <div class="ag-cell"><div class="ag-img"><img src="img/8a24586f8e.jpg" alt="3D render on white" loading="lazy"></div><span class="ag-cap">3D Render · White</span></div>
+        <div class="asset-section-label">Logo — 3D Render</div>
+        <div class="asset-grid ag-1">
           <div class="ag-cell"><div class="ag-img"><img src="img/3c6445240b.jpg" alt="3D render on burgundy" loading="lazy"></div><span class="ag-cap">3D Render · Burgundy</span></div>
         </div>
       </div>
       <div class="asset-section">
-        <div class="asset-section-label">Packaging — Burgundy &amp; Yellow Colourways</div>
-        <div class="asset-grid ag-2">
-          <div class="ag-cell"><div class="ag-img"><img src="img/3c5a8ff4af.jpg" alt="Packaging 3D — burgundy" loading="lazy"></div><span class="ag-cap">Burgundy · 3D Mockup</span></div>
-          <div class="ag-cell"><div class="ag-img"><img src="img/ea974db7a8.jpg" alt="Packaging 3D — yellow" loading="lazy"></div><span class="ag-cap">Yellow · 3D Mockup</span></div>
-        </div>
-      </div>
-      <div class="asset-section">
-        <div class="asset-section-label">Packaging System — Box &amp; Courier Bag</div>
-        <div class="asset-grid ag-2">
-          <div class="ag-cell"><div class="ag-img"><img src="img/af85f5d7a2.jpg" alt="Pashupati rigid box mockup" loading="lazy"></div><span class="ag-cap">Rigid Lid &amp; Base Box · Mockup</span></div>
-          <div class="ag-cell"><div class="ag-img"><img src="img/pashupati courier bag png.png" alt="Pashupati courier bag design" loading="lazy"></div><span class="ag-cap">Courier Bag · Front · 6 × 10 in</span></div>
-        </div>
-      </div>
-      <div class="asset-section">
-        <div class="asset-section-label">Packaging — Limited Edition Boxes</div>
+        <div class="asset-section-label">Packaging System — Limited Edition Boxes, Rigid Boxes &amp; Courier Bag</div>
         <div class="asset-grid ag-2">
           <div class="ag-cell"><div class="ag-img"><img src="img/pashupati-limited-edition-box-1.jpg" alt="Pashupati Jewellers limited edition packaging box — tonal corners &amp; gold foil frame" loading="lazy"></div><span class="ag-cap">Limited Edition Box · Tonal Corners &amp; Gold Foil</span></div>
           <div class="ag-cell"><div class="ag-img"><img src="img/pashupati-limited-edition-box-2.jpg" alt="Pashupati Jewellers limited edition packaging box — full gold foil geometric border" loading="lazy"></div><span class="ag-cap">Limited Edition Box · Gold Foil Geometric Edition</span></div>
+          <div class="ag-cell"><div class="ag-img"><img src="img/pashupati-box-plain-mockup.jpg" alt="Pashupati Jewellers plain yellow rigid box mockup" loading="lazy"></div><span class="ag-cap">Plain Rigid Box · Mockup</span></div>
+          <div class="ag-cell"><div class="ag-img"><img src="img/pashupati-box-pattern-mockup.jpg" alt="Pashupati Jewellers rigid lid and base box pattern mockup" loading="lazy"></div><span class="ag-cap">Rigid Lid &amp; Base Box · Pattern Mockup</span></div>
+        </div>
+        <div class="asset-grid ag-1" style="margin-top:clamp(10px,1.5vw,18px);">
+          <div class="ag-cell"><div class="ag-img"><img src="img/pashupati courier bag png.png" alt="Pashupati courier bag design" loading="lazy"></div><span class="ag-cap">Courier Bag · Front · 6 × 10 in</span></div>
         </div>
       </div>
       <div class="asset-section">
@@ -1043,12 +1078,8 @@ section[id],.proj[id]{scroll-margin-top:92px;}
         </div>
       </div>
       <div class="asset-section">
-        <div class="asset-section-label">Logo Variations</div>
-        <div class="asset-grid ag-2">
-          <div class="ag-cell">
-            <div class="ag-img"><img src="img/a453037d71.jpg" alt="Primary logo on brand background" loading="lazy"></div>
-            <span class="ag-cap">Primary Logo · On Brand Background</span>
-          </div>
+        <div class="asset-section-label">Logo Variation</div>
+        <div class="asset-grid ag-1">
           <div class="ag-cell">
             <!-- Transparent PNG: bg-fidgetoz provides the blueprint-blue brand colour -->
             <div class="ag-img bg-fidgetoz"><img src="img/d7ccd78965.png" alt="Fidgetoz logo — transparent version" loading="lazy"></div>
@@ -1114,9 +1145,8 @@ section[id],.proj[id]{scroll-margin-top:92px;}
         </div>
       </div>
       <div class="asset-section">
-        <div class="asset-section-label">Primary Logos — English &amp; Kannada</div>
-        <div class="asset-grid ag-2">
-          <div class="ag-cell"><div class="ag-img"><img src="img/96f95a09ae.jpg" alt="English primary logo" loading="lazy"></div><span class="ag-cap">Primary Logo · English</span></div>
+        <div class="asset-section-label">Primary Logo — Kannada</div>
+        <div class="asset-grid ag-1">
           <div class="ag-cell"><div class="ag-img"><img src="img/aae29784af.jpg" alt="Kannada primary logo" loading="lazy"></div><span class="ag-cap">Primary Logo · Kannada</span></div>
         </div>
       </div>
@@ -1166,9 +1196,8 @@ section[id],.proj[id]{scroll-margin-top:92px;}
         </div>
       </div>
       <div class="asset-section">
-        <div class="asset-section-label">Logo Lockups</div>
-        <div class="asset-grid ag-2">
-          <div class="ag-cell"><div class="ag-img tasty-lockup-frame"><img src="img/0af41124d4.jpg" alt="Vertical lockup" loading="lazy"></div><span class="ag-cap">Vertical Lockup</span></div>
+        <div class="asset-section-label">Logo Lockup — Horizontal</div>
+        <div class="asset-grid ag-1">
           <div class="ag-cell"><div class="ag-img tasty-lockup-frame"><img src="img/fb72f161a9.jpg" alt="Horizontal lockup" loading="lazy"></div><span class="ag-cap">Horizontal Lockup</span></div>
         </div>
       </div>
@@ -1211,9 +1240,8 @@ section[id],.proj[id]{scroll-margin-top:92px;}
         </div>
       </div>
       <div class="asset-section">
-        <div class="asset-section-label">Horizontal Lockups</div>
-        <div class="asset-grid ag-2">
-          <div class="ag-cell"><div class="ag-img"><img src="img/ab63306917.jpg" alt="Horizontal burgundy" loading="lazy"></div><span class="ag-cap">Horizontal · Burgundy</span></div>
+        <div class="asset-section-label">Horizontal Lockup — Off-White</div>
+        <div class="asset-grid ag-1">
           <div class="ag-cell"><div class="ag-img"><img src="img/5fe88001c9.jpg" alt="Horizontal off-white" loading="lazy"></div><span class="ag-cap">Horizontal · Off-White</span></div>
         </div>
       </div>
@@ -1245,9 +1273,8 @@ section[id],.proj[id]{scroll-margin-top:92px;}
         </div>
       </div>
       <div class="asset-section">
-        <div class="asset-section-label">Logo — Identity Marks</div>
-        <div class="asset-grid ag-2">
-          <div class="ag-cell"><div class="ag-img"><img src="img/268343d2b2.jpg" alt="Aumya logo ivory" loading="lazy"></div><span class="ag-cap">Primary Logo · Ivory</span></div>
+        <div class="asset-section-label">Logo — Cosmic Midnight</div>
+        <div class="asset-grid ag-1">
           <div class="ag-cell"><div class="ag-img"><img src="img/ded3a3caf5.jpg" alt="Aumya logo cosmic midnight" loading="lazy"></div><span class="ag-cap">Logo · Cosmic Midnight</span></div>
         </div>
       </div>
@@ -1279,10 +1306,10 @@ section[id],.proj[id]{scroll-margin-top:92px;}
         </div>
       </div>
       <div class="asset-section">
-        <div class="asset-section-label">Logo Variations</div>
+        <div class="asset-section-label">Logo Variations — Transparent</div>
         <div class="asset-grid ag-2">
-          <div class="ag-cell"><div class="ag-img soda-bg"><img src="img/soda king logo png transparent.png" alt="Soda King horizontal transparent logo" loading="lazy"></div><span class="ag-cap">Horizontal Logo</span></div>
-          <div class="ag-cell"><div class="ag-img soda-bg"><img src="img/soda king logo png transparent vertical.png" alt="Soda King vertical transparent logo" loading="lazy"></div><span class="ag-cap">Vertical Logo</span></div>
+          <div class="ag-cell"><div class="ag-img soda-bg"><img src="img/soda king logo png transparent.png" alt="Soda King horizontal transparent logo" loading="lazy"></div><span class="ag-cap">Horizontal Logo · Transparent</span></div>
+          <div class="ag-cell"><div class="ag-img soda-bg"><img src="img/soda king logo png transparent vertical.png" alt="Soda King vertical transparent logo" loading="lazy"></div><span class="ag-cap">Vertical Logo · Transparent</span></div>
         </div>
       </div>
       <div class="asset-section">
@@ -1311,10 +1338,9 @@ section[id],.proj[id]{scroll-margin-top:92px;}
         </div>
       </div>
       <div class="asset-section">
-        <div class="asset-section-label">Logo Evolution — Wash Boyz to CARVVA</div>
-        <div class="asset-grid ag-2">
-          <div class="ag-cell"><div class="ag-img carvva-logo-stage"><img src="img/washboyz-logo.png" alt="Wash Boyz original logo concept" loading="lazy"></div><span class="ag-cap">Original Concept · Wash Boyz</span></div>
-          <div class="ag-cell"><div class="ag-img carvva-logo-stage"><img src="img/carvva-logo.png" alt="CARVVA final wordmark logo" loading="lazy"></div><span class="ag-cap">Final Wordmark · CARVVA</span></div>
+        <div class="asset-section-label">Logo Evolution — Original Concept (Wash Boyz)</div>
+        <div class="asset-grid ag-1">
+          <div class="ag-cell"><div class="ag-img carvva-logo-stage"><img src="img/washboyz-logo.png" alt="Wash Boyz original logo concept" loading="lazy"></div><span class="ag-cap">Original Concept · Wash Boyz (Evolved into CARVVA)</span></div>
         </div>
       </div>
       <div class="asset-section">
@@ -1499,6 +1525,19 @@ section[id],.proj[id]{scroll-margin-top:92px;}
         </div>
       </div>
     </div>
+    <!-- Interactive Enlarged Goodbye Stage -->
+    <div class="contact-finale reveal">
+      <div class="cf-copy">
+        <span class="cf-eyebrow">✦ Until Next Brief</span>
+        <h3 class="cf-title">Thanks for stopping by — ready to build <em>your brand?</em></h3>
+        <p class="cf-sub">Whether it's a brand identity from scratch, luxury packaging, or visual systems — click below to start a conversation or tap Videesha to wave goodbye.</p>
+        <div class="cf-actions">
+          <a href="https://mail.google.com/mail/?view=cm&to=videenarsinghani12@gmail.com&fs=1" target="_blank" rel="noopener" class="c-primary">Start a Project →</a>
+          <button type="button" class="cf-wave-btn" id="byeWaveBtn">Wave Bye 👋</button>
+        </div>
+      </div>
+      <div class="contact-char-spacer" id="contactCharSpacer" aria-hidden="true"></div>
+    </div>
     <div class="footer-bottom">
       <span>© 2026 VStudio. All work original.</span>
       <span class="footer-mark">Videesha Narsinghani</span>
@@ -1575,6 +1614,8 @@ const journeyData = [
 const charAnchor = document.getElementById('charAnchor');
 const charFigureWrap = document.getElementById('charFigureWrap');
 const heroSpacer = document.getElementById('heroCharSpacer');
+const contactSpacer = document.getElementById('contactCharSpacer');
+const byeWaveBtn = document.getElementById('byeWaveBtn');
 const welcomeHandLayer = document.getElementById('welcomeHandLayer');
 const introTopEl = document.querySelector('.intro-top-cluster');
 const introBotEl = document.querySelector('.intro-bottom-cluster');
@@ -1594,6 +1635,24 @@ function waveHeroHand(waves = 2) {
       .to(welcomeHandLayer, { rotation: 8, duration: 0.22, ease: 'sine.inOut' });
   }
   tl.to(welcomeHandLayer, { rotation: 0, duration: 0.28, ease: 'power2.out' });
+}
+
+function waveGoodbye() {
+  if(!hasGSAP || reduceMotion) return;
+  const byeEl = poseEls.find(el => el.dataset.pose === 'goodbye');
+  gsap.killTweensOf(charFigureWrap);
+  gsap.timeline()
+    .to(charFigureWrap, { rotation: -6, y: -10, scale: 1.05, duration: 0.22, ease: 'power2.out' })
+    .to(charFigureWrap, { rotation: 6, duration: 0.2, ease: 'sine.inOut' })
+    .to(charFigureWrap, { rotation: -4, duration: 0.18, ease: 'sine.inOut' })
+    .to(charFigureWrap, { rotation: 0, y: 0, scale: 1, duration: 0.28, ease: 'power2.out' });
+  if(byeEl && activePose === 'goodbye') {
+    gsap.fromTo(byeEl, { scale: 1.02 }, { scale: 1.07, duration: 0.24, yoyo: true, repeat: 1, ease: 'power2.out' });
+  }
+  if(byeWaveBtn) {
+    byeWaveBtn.classList.add('is-lit');
+    setTimeout(() => byeWaveBtn.classList.remove('is-lit'), 700);
+  }
 }
 
 function switchPose(newPose, flipSide = 0) {
@@ -1635,6 +1694,7 @@ function switchPose(newPose, flipSide = 0) {
       // Subtle gesture trace lean when shifting postures
       gsap.fromTo(charFigureWrap, { rotation: needsMirror ? -2.2 : 1.8 }, { rotation: 0, duration: 0.58, ease: 'power2.out' });
       if(newPose === 'welcome') waveHeroHand(1);
+      else if(newPose === 'goodbye') setTimeout(waveGoodbye, 260);
     }
   } else {
     poseEls.forEach(el => {
@@ -1812,6 +1872,7 @@ if(hasGSAP) {
   // Interactive reactions on hover & click
   charFigureWrap.addEventListener('mouseenter', () => {
     if(activePose === 'welcome') waveHeroHand(2);
+    else if(activePose === 'goodbye') waveGoodbye();
     else if(!reduceMotion) gsap.to(charFigureWrap, { scale: 1.04, duration: 0.28, ease: 'power2.out' });
   });
   charFigureWrap.addEventListener('mouseleave', () => {
@@ -1820,10 +1881,13 @@ if(hasGSAP) {
   charFigureWrap.addEventListener('click', () => {
     if(activePose === 'welcome') {
       waveHeroHand(2);
+    } else if(activePose === 'goodbye') {
+      waveGoodbye();
     } else if(!reduceMotion) {
       gsap.fromTo(charFigureWrap, { scale: 0.96 }, { scale: 1.05, duration: 0.22, yoyo: true, repeat: 1, ease: 'power2.out' });
     }
   });
+  if(byeWaveBtn) byeWaveBtn.addEventListener('click', waveGoodbye);
 
   const scrollProxy = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: detectActiveChapter });
 
@@ -1871,19 +1935,32 @@ if(hasGSAP) {
     const item = journeyData[currentStep];
     const stepSide = item.side === 0 ? 1 : item.side;
 
-    // Compact balanced guide size fitting neatly in outer side gutters without hiding centered project shells
+    // Compact balanced guide size in middle chapters, enlarging cleanly onto #contactCharSpacer at finale
     const travelS = vw >= 1180 ? 0.42 : (vw >= 860 ? 0.40 : 0.42);
     const edgePad = vw < 760 ? 6 : 10;
-    const travelX = stepSide === 1
+    let travelX = stepSide === 1
       ? vw - (figW * travelS * 0.5) - edgePad
       : (figW * travelS * 0.5) + edgePad;
-    const travelY = vh + 4;
+    let travelY = vh + 4;
+    let travelDestS = travelS;
+
+    if(item.id === 'contact' && contactSpacer) {
+      const cr = contactSpacer.getBoundingClientRect();
+      if(cr.top < vh + 180 && cr.bottom > -40) {
+        travelX = cr.left + cr.width * 0.5;
+        travelY = cr.bottom + 2;
+        travelDestS = cr.width / figW;
+      } else {
+        travelDestS = vw >= 900 ? 0.72 : 0.78;
+        travelX = vw - (figW * travelDestS * 0.5) - (vw < 760 ? 10 : 18);
+      }
+    }
 
     const vel = reduceMotion ? 0 : Math.max(-1800, Math.min(1800, scrollProxy.getVelocity()));
     const targetX = startX + (travelX - startX) * effectiveP;
     const targetY = startY + (travelY - startY) * effectiveP;
-    const targetS = startS + (travelS - startS) * effectiveP;
-    const targetTilt = reduceMotion ? 0 : (Math.max(-4, Math.min(4, -vel * 0.002)) + (isHeroState ? 0 : stepSide * -1.1));
+    const targetS = startS + (travelDestS - startS) * effectiveP;
+    const targetTilt = reduceMotion ? 0 : (Math.max(-4, Math.min(4, -vel * 0.002)) + (isHeroState || item.id === 'contact' ? 0 : stepSide * -1.1));
 
     if(firstFrame || reduceMotion) {
       curX = targetX; curY = targetY; curS = targetS; curTilt = targetTilt;
