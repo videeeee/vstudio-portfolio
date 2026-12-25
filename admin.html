@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VStudio Admin — Project Briefs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E✦%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FFF3DF;
+  --ink:#2B1914;
+  --ink-mid:#63483F;
+  --ink-light:#967D73;
+  --navy:#162B5B;
+  --cherry:#C81D3A;
+  --sky:#BCE0FD;
+  --sky-soft:#E2F2FF;
+  --line:rgba(22,43,91,0.14);
+  --font-display:'Fraunces',Georgia,serif;
+  --font-tall:'Antonio',sans-serif;
+  --font-script:'Great Vibes',cursive;
+  --font-ui:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  min-height:100svh;background:var(--bg);color:var(--ink);font-family:var(--font-ui);
+  -webkit-font-smoothing:antialiased;padding:clamp(18px,3.5vw,42px);
+  background-image:
+    linear-gradient(to right,rgba(158,23,64,0.036) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(158,23,64,0.036) 1px,transparent 1px);
+  background-size:64px 64px;
+}
+.shell{max-width:1120px;margin:0 auto;}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:12px 20px;border-radius:999px;margin-bottom:clamp(24px,4vh,40px);
+  background:rgba(255,248,238,0.72);backdrop-filter:blur(22px);
+  border:1px solid rgba(255,255,255,0.88);
+  box-shadow:inset 0 1px 0 #fff,0 14px 36px rgba(22,43,91,0.08);
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy);}
+.brand img{height:30px;width:auto;display:block;}
+.brand-badge{
+  padding:3px 10px;border-radius:999px;background:var(--sky);color:var(--navy);
+  font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;
+}
+.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.btn-pill{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:999px;
+  border:1px solid rgba(22,43,91,0.2);background:rgba(255,255,255,0.75);color:var(--navy);
+  font-family:var(--font-ui);font-size:11.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;transition:all 0.2s;
+}
+.btn-pill:hover{background:var(--sky);border-color:var(--navy);}
+.btn-pill.primary{background:var(--navy);color:#FFF8F0;border-color:var(--navy);}
+.btn-pill.primary:hover{background:var(--cherry);border-color:var(--cherry);}
+
+.glass-card{
+  border-radius:28px;border:1px solid rgba(255,255,255,0.88);
+  background:linear-gradient(145deg,rgba(255,255,255,0.74),rgba(226,242,255,0.45));
+  backdrop-filter:blur(24px);box-shadow:inset 0 1.5px 0 #fff,0 24px 56px rgba(22,43,91,0.09);
+}
+
+/* Login Card */
+.login-wrap{max-width:460px;margin:clamp(28px,8vh,84px) auto;padding:clamp(26px,4vw,40px);}
+.login-title{font-family:var(--font-tall);font-size:clamp(34px,5vw,48px);line-height:0.92;color:var(--navy);text-transform:uppercase;}
+.login-title em{font-family:var(--font-script);text-transform:none;font-style:normal;color:var(--cherry);font-size:1.15em;padding-left:4px;}
+.login-sub{font-size:13.5px;line-height:1.6;color:var(--ink-mid);margin:10px 0 22px;}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.field label{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--navy);}
+.field input{
+  width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(22,43,91,0.16);
+  background:rgba(255,255,255,0.88);font-family:var(--font-ui);font-size:14px;color:var(--ink);outline:none;
+}
+.field input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(188,224,253,0.55);}
+.login-err{color:var(--cherry);font-size:12.5px;font-weight:600;margin-bottom:12px;min-height:18px;}
+.mode-note{
+  margin-top:18px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.68);
+  border:1px dashed rgba(22,43,91,0.22);font-size:12px;line-height:1.55;color:var(--ink-mid);
+}
+.mode-note code{background:var(--sky-soft);color:var(--navy);padding:1px 5px;border-radius:4px;font-weight:600;}
+
+/* Dashboard */
+.dash{display:none;}
+.dash.is-open{display:block;}
+.dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:24px;}
+.dash-head h1{font-family:var(--font-tall);font-size:clamp(40px,6vw,64px);line-height:0.9;color:var(--navy);text-transform:uppercase;}
+.dash-head h1 em{font-family:var(--font-script);font-style:normal;text-transform:none;color:var(--cherry);font-size:1.05em;padding-left:6px;}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.stat{padding:18px 20px;border-radius:20px;background:rgba(255,255,255,0.72);border:1px solid rgba(255,255,255,0.9);box-shadow:0 10px 26px rgba(22,43,91,0.05);}
+.stat-num{font-family:var(--font-tall);font-size:36px;line-height:1;color:var(--navy);}
+.stat-lbl{font-size:10.5px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-light);margin-top:4px;}
+
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;}
+.search-input{
+  padding:10px 14px;border-radius:999px;border:1.5px solid rgba(22,43,91,0.16);
+  background:rgba(255,255,255,0.85);font-family:var(--font-ui);font-size:13px;min-width:min(280px,100%);outline:none;
+}
+.filter-pills{display:flex;gap:7px;flex-wrap:wrap;}
+.f-pill{
+  padding:7px 14px;border-radius:999px;border:1px solid rgba(22,43,91,0.18);
+  background:rgba(255,255,255,0.75);color:var(--navy);font-size:11.5px;font-weight:700;cursor:pointer;
+}
+.f-pill.is-active{background:var(--navy);color:#FFF8F0;border-color:var(--navy);}
+
+.brief-list{display:flex;flex-direction:column;gap:14px;}
+.brief-item{padding:clamp(18px,2.5vw,26px);border-radius:22px;}
+.bi-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:10px;}
+.bi-brand{font-family:var(--font-display);font-style:italic;font-size:clamp(22px,2.6vw,30px);color:var(--navy);line-height:1.15;}
+.bi-domain{display:inline-block;padding:4px 11px;border-radius:999px;background:var(--sky);color:var(--navy);font-size:11px;font-weight:700;letter-spacing:0.06em;margin-left:8px;vertical-align:middle;}
+.bi-meta{font-size:12.5px;color:var(--ink-mid);display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:10px;}
+.bi-meta a{color:var(--cherry);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(200,29,58,0.3);}
+.bi-services{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.bi-srv{padding:3px 10px;border-radius:999px;background:rgba(200,29,58,0.08);border:1px solid rgba(200,29,58,0.2);color:var(--cherry);font-size:11px;font-weight:600;}
+.bi-notes{font-size:13.5px;line-height:1.58;color:var(--ink);padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.65);border:1px solid rgba(22,43,91,0.08);}
+.bi-controls{display:flex;align-items:center;gap:8px;}
+.bi-select{padding:6px 10px;border-radius:999px;border:1px solid rgba(22,43,91,0.2);background:#fff;font-family:var(--font-ui);font-size:11.5px;font-weight:700;color:var(--navy);}
+.bi-del{padding:6px 11px;border-radius:999px;border:1px solid rgba(200,29,58,0.25);background:transparent;color:var(--cherry);font-size:11px;font-weight:700;cursor:pointer;}
+.bi-del:hover{background:var(--cherry);color:#fff;}
+.empty-state{padding:44px 20px;text-align:center;color:var(--ink-mid);font-size:14px;}
+@media(max-width:700px){.stats-row{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img src="img/74bab61cf6.png" alt="VStudio">
+      <span class="brand-badge">Studio Admin</span>
+    </a>
+    <div class="top-actions">
+      <a href="index.html" class="btn-pill">← Back to Portfolio</a>
+      <button type="button" class="btn-pill" id="setPassBtn" style="display:none;">Set Password</button>
+      <button type="button" class="btn-pill" id="exportCsvBtn" style="display:none;">Export CSV</button>
+      <button type="button" class="btn-pill primary" id="logoutBtn" style="display:none;">Sign Out</button>
+    </div>
+  </header>
+
+  <section class="glass-card login-wrap" id="loginCard">
+    <h1 class="login-title">VStudio <em>Admin</em></h1>
+    <p class="login-sub">Sign in to review client project briefs, brand domains, and inquiries submitted from your portfolio.</p>
+    <form id="loginForm">
+      <div class="field">
+        <label for="loginUser" id="loginUserLabel">Admin Username</label>
+        <input id="loginUser" type="text" required autocomplete="username" placeholder="videesha">
+      </div>
+      <div class="field">
+        <label for="loginPass">Passcode</label>
+        <input id="loginPass" type="password" required autocomplete="current-password" placeholder="••••••••">
+      </div>
+      <div class="login-err" id="loginErr"></div>
+      <button type="submit" class="btn-pill primary" style="width:100%;justify-content:center;padding:13px;">Sign In with Password →</button>
+      <button type="button" class="btn-pill" id="magicLinkBtn" style="display:none;width:100%;justify-content:center;padding:11px;margin-top:10px;">Send 1-Click Magic Login Link / Code ✦</button>
+      <div id="otpVerifyBox" style="display:none;margin-top:14px;padding-top:14px;border-top:1px dashed rgba(22,43,91,0.2);">
+        <div class="field" style="margin-bottom:10px;">
+          <label for="otpCodeInput">Or Enter 6-Digit Code From Email</label>
+          <input id="otpCodeInput" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="123456">
+        </div>
+        <button type="button" class="btn-pill primary" id="verifyOtpBtn" style="width:100%;justify-content:center;padding:11px;">Verify Code &amp; Open Admin →</button>
+      </div>
+    </form>
+    <div class="mode-note" id="modeNote">
+      Private Studio Portal · Authorized VStudio admin access only.
+    </div>
+  </section>
+
+  <main class="dash" id="dashView">
+    <div class="dash-head">
+      <div>
+        <h1>Project <em>Briefs</em></h1>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num" id="stTotal">0</div><div class="stat-lbl">Total Briefs</div></div>
+      <div class="stat"><div class="stat-num" id="stNew">0</div><div class="stat-lbl">New</div></div>
+      <div class="stat"><div class="stat-num" id="stReview">0</div><div class="stat-lbl">In Review</div></div>
+      <div class="stat"><div class="stat-num" id="stReplied">0</div><div class="stat-lbl">Replied</div></div>
+    </div>
+    <div class="toolbar">
+      <input type="search" class="search-input" id="searchInput" placeholder="Search brand, domain, or client...">
+      <div class="filter-pills" id="filterPills">
+        <button type="button" class="f-pill is-active" data-status="All">All</button>
+        <button type="button" class="f-pill" data-status="New">New</button>
+        <button type="button" class="f-pill" data-status="In Review">In Review</button>
+        <button type="button" class="f-pill" data-status="Replied">Replied</button>
+      </div>
+    </div>
+    <div class="brief-list" id="briefList"></div>
+  </main>
+</div>
+
+<script>
+const VSTUDIO_BACKEND = {
+  supabaseUrl: 'https://pkfdneumzzomvjtzfwde.supabase.co',
+  supabasePublishableKey: 'sb_publishable_8wZcLvz6f7HyDT25hk4PRw_SnNxNC2L'
+};
+const STORAGE_KEY = 'vstudio_project_briefs';
+const SESSION_KEY = 'vstudio_admin_session';
+
+const isCloud = Boolean(VSTUDIO_BACKEND.supabaseUrl && VSTUDIO_BACKEND.supabasePublishableKey);
+const loginCard = document.getElementById('loginCard');
+const dashView = document.getElementById('dashView');
+const loginForm = document.getElementById('loginForm');
+const loginUser = document.getElementById('loginUser');
+const loginPass = document.getElementById('loginPass');
+const loginErr = document.getElementById('loginErr');
+const logoutBtn = document.getElementById('logoutBtn');
+const exportCsvBtn = document.getElementById('exportCsvBtn');
+const setPassBtn = document.getElementById('setPassBtn');
+const magicLinkBtn = document.getElementById('magicLinkBtn');
+const otpVerifyBox = document.getElementById('otpVerifyBox');
+const otpCodeInput = document.getElementById('otpCodeInput');
+const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+const briefList = document.getElementById('briefList');
+const searchInput = document.getElementById('searchInput');
+
+if(isCloud) {
+  document.getElementById('loginUserLabel').textContent = 'Admin Email';
+  loginUser.type = 'email';
+  loginUser.placeholder = 'Enter admin email';
+  if(magicLinkBtn) magicLinkBtn.style.display = 'inline-flex';
+  document.getElementById('modeNote').textContent = 'Protected by Supabase Auth & Row-Level Security.';
+}
+
+let allBriefs = [];
+let statusFilter = 'All';
+let cloudToken = '';
+
+function esc(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+async function loadBriefs() {
+  if(isCloud && cloudToken) {
+    const res = await fetch(`${VSTUDIO_BACKEND.supabaseUrl.replace(/\/$/, '')}/rest/v1/project_briefs?select=*&order=created_at.desc`, {
+      headers: { 'apikey': VSTUDIO_BACKEND.supabasePublishableKey, 'Authorization': `Bearer ${cloudToken}` }
+    });
+    if(res.status === 401 || res.status === 403) {
+      sessionStorage.removeItem(SESSION_KEY);
+      cloudToken = '';
+      dashView.classList.remove('is-open');
+      logoutBtn.style.display = 'none';
+      exportCsvBtn.style.display = 'none';
+      if(setPassBtn) setPassBtn.style.display = 'none';
+      loginCard.style.display = 'block';
+      loginErr.textContent = 'Session expired. Please sign in again.';
+      return;
+    }
+    if(res.ok) { allBriefs = await res.json(); renderBriefs(); return; }
+    return;
+  }
+  if(isCloud) { allBriefs = []; renderBriefs(); return; }
+  try { allBriefs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+  catch { allBriefs = []; }
+  renderBriefs();
+}
+
+async function updateStatus(id, status) {
+  allBriefs = allBriefs.map(b => b.id === id ? { ...b, status } : b);
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(allBriefs)); } catch {}
+  if(isCloud && cloudToken) {
+    await fetch(`${VSTUDIO_BACKEND.supabaseUrl.replace(/\/$/, '')}/rest/v1/project_briefs?id=eq.${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', 'apikey': VSTUDIO_BACKEND.supabasePublishableKey, 'Authorization': `Bearer ${cloudToken}` },
+      body: JSON.stringify({ status })
+    });
+  }
+  renderBriefs();
+}
+
+async function deleteBrief(id) {
+  allBriefs = allBriefs.filter(b => b.id !== id);
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(allBriefs)); } catch {}
+  if(isCloud && cloudToken) {
+    await fetch(`${VSTUDIO_BACKEND.supabaseUrl.replace(/\/$/, '')}/rest/v1/project_briefs?id=eq.${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: { 'apikey': VSTUDIO_BACKEND.supabasePublishableKey, 'Authorization': `Bearer ${cloudToken}` }
+    });
+  }
+  renderBriefs();
+}
+
+function renderBriefs() {
+  document.getElementById('stTotal').textContent = allBriefs.length;
+  document.getElementById('stNew').textContent = allBriefs.filter(b => (b.status || 'New') === 'New').length;
+  document.getElementById('stReview').textContent = allBriefs.filter(b => b.status === 'In Review').length;
+  document.getElementById('stReplied').textContent = allBriefs.filter(b => b.status === 'Replied').length;
+
+  const q = (searchInput.value || '').trim().toLowerCase();
+  const filtered = allBriefs.filter(b => {
+    const stOk = statusFilter === 'All' || (b.status || 'New') === statusFilter;
+    const text = `${b.brand_name} ${b.brand_domain} ${b.client_name} ${b.client_email} ${b.notes}`.toLowerCase();
+    return stOk && (!q || text.includes(q));
+  });
+
+  if(!filtered.length) {
+    briefList.innerHTML = `<div class="glass-card empty-state">No project briefs yet${statusFilter !== 'All' ? ' in "' + esc(statusFilter) + '"' : ''}. Submissions from the portfolio's "Start a Project" form will appear here.</div>`;
+    return;
+  }
+
+  briefList.innerHTML = filtered.map(b => {
+    const dt = b.created_at ? new Date(b.created_at).toLocaleString() : '';
+    const srvs = Array.isArray(b.services) && b.services.length
+      ? `<div class="bi-services">${b.services.map(s => `<span class="bi-srv">${esc(s)}</span>`).join('')}</div>`
+      : '';
+    const notes = b.notes ? `<div class="bi-notes">${esc(b.notes)}</div>` : '';
+    const st = b.status || 'New';
+    return `<article class="glass-card brief-item">
+      <div class="bi-top">
+        <div>
+          <span class="bi-brand">${esc(b.brand_name)}</span>
+          <span class="bi-domain">${esc(b.brand_domain)}</span>
+        </div>
+        <div class="bi-controls">
+          <select class="bi-select" data-status-id="${esc(b.id)}" aria-label="Brief status">
+            <option value="New" ${st==='New'?'selected':''}>New</option>
+            <option value="In Review" ${st==='In Review'?'selected':''}>In Review</option>
+            <option value="Replied" ${st==='Replied'?'selected':''}>Replied</option>
+          </select>
+          <button type="button" class="bi-del" data-del-id="${esc(b.id)}">Delete</button>
+        </div>
+      </div>
+      <div class="bi-meta">
+        <span><strong>Client:</strong> ${esc(b.client_name)}</span>
+        <span><strong>Email:</strong> <a href="https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(b.client_email)}&su=${encodeURIComponent('Re: ' + (b.brand_name || 'Your Project Brief') + ' — VStudio')}" target="_blank" rel="noopener">${esc(b.client_email)} →</a></span>
+        ${dt ? `<span>${esc(dt)}</span>` : ''}
+      </div>
+      ${srvs}
+      ${notes}
+    </article>`;
+  }).join('');
+
+  briefList.querySelectorAll('[data-status-id]').forEach(sel => {
+    sel.addEventListener('change', () => updateStatus(sel.dataset.statusId, sel.value));
+  });
+  briefList.querySelectorAll('[data-del-id]').forEach(btn => {
+    btn.addEventListener('click', () => deleteBrief(btn.dataset.delId));
+  });
+}
+
+function showDashboard() {
+  loginCard.style.display = 'none';
+  dashView.classList.add('is-open');
+  logoutBtn.style.display = 'inline-flex';
+  exportCsvBtn.style.display = 'inline-flex';
+  if(setPassBtn && isCloud) setPassBtn.style.display = 'inline-flex';
+  loadBriefs();
+}
+
+loginForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  loginErr.textContent = '';
+  const u = loginUser.value.trim();
+  const p = loginPass.value;
+
+  if(isCloud) {
+    try {
+      const res = await fetch(`${VSTUDIO_BACKEND.supabaseUrl.replace(/\/$/, '')}/auth/v1/token?grant_type=password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': VSTUDIO_BACKEND.supabasePublishableKey },
+        body: JSON.stringify({ email: u, password: p })
+      });
+      const data = await res.json();
+      if(!res.ok || !data.access_token) { loginErr.textContent = data.error_description || data.msg || 'Invalid credentials.'; return; }
+      cloudToken = data.access_token;
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({ cloudToken }));
+      showDashboard();
+    } catch { loginErr.textContent = 'Connection error. Please try again.'; }
+  } else {
+    if(u.toLowerCase() === 'videesha' && p === 'vstudio2026') {
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({ local: true }));
+      showDashboard();
+    } else {
+      loginErr.textContent = 'Incorrect username or passcode (Local Preview: videesha / vstudio2026).';
+    }
+  }
+});
+
+logoutBtn.addEventListener('click', () => {
+  sessionStorage.removeItem(SESSION_KEY);
+  cloudToken = '';
+  dashView.classList.remove('is-open');
+  logoutBtn.style.display = 'none';
+  exportCsvBtn.style.display = 'none';
+  if(setPassBtn) setPassBtn.style.display = 'none';
+  loginCard.style.display = 'block';
+  loginForm.reset();
+});
+
+if(setPassBtn) {
+  setPassBtn.addEventListener('click', async () => {
+    const newPass = window.prompt('Enter a new permanent password for your VStudio Admin login (min 6 characters):');
+    if(!newPass || newPass.length < 6) {
+      if(newPass !== null) alert('Password must be at least 6 characters.');
+      return;
+    }
+    try {
+      const res = await fetch(`${VSTUDIO_BACKEND.supabaseUrl.replace(/\/$/, '')}/auth/v1/user`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': VSTUDIO_BACKEND.supabasePublishableKey,
+          'Authorization': `Bearer ${cloudToken}`
+        },
+        body: JSON.stringify({ password: newPass })
+      });
+      if(res.ok) alert('Password saved! You can now sign in with email + this password anytime.');
+      else alert('Could not update password. Please try again.');
+    } catch { alert('Network error updating password.'); }
+  });
+}
+
+exportCsvBtn.addEventListener('click', () => {
+  const rows = [['Date','Brand Name','Domain','Client Name','Email','Services','Status','Notes']];
+  allBriefs.forEach(b => rows.push([
+    b.created_at || '', b.brand_name || '', b.brand_domain || '', b.client_name || '',
+    b.client_email || '', (b.services || []).join('; '), b.status || 'New', (b.notes || '').replace(/\r?\n/g, ' ')
+  ]));
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+  a.download = 'vstudio-project-briefs.csv';
+  a.click();
+});
+
+document.querySelectorAll('#filterPills .f-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#filterPills .f-pill').forEach(b => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    statusFilter = btn.dataset.status;
+    renderBriefs();
+  });
+});
+searchInput.addEventListener('input', renderBriefs);
+
+if(magicLinkBtn) {
+  magicLinkBtn.addEventListener('click', async () => {
+    loginErr.textContent = '';
+    const email = (loginUser.value || '').trim();
+    if(!email) { loginErr.textContent = 'Enter your admin email first.'; return; }
+    magicLinkBtn.disabled = true;
+    magicLinkBtn.textContent = 'Sending link...';
+    try {
+      const res = await fetch(`${VSTUDIO_BACKEND.supabaseUrl.replace(/\/$/, '')}/auth/v1/otp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': VSTUDIO_BACKEND.supabasePublishableKey },
+        body: JSON.stringify({ email, create_user: true, email_redirect_to: window.location.href.split('#')[0] })
+      });
+      if(res.ok) {
+        loginErr.style.color = '#162B5B';
+        loginErr.textContent = 'Sent! Click the magic link in ' + email + ' or enter the 6-digit code below.';
+        if(otpVerifyBox) otpVerifyBox.style.display = 'block';
+        if(otpCodeInput) otpCodeInput.focus();
+      } else {
+        const d = await res.json().catch(() => ({}));
+        loginErr.style.color = '';
+        loginErr.textContent = d.msg || d.error_description || 'Could not send magic link.';
+      }
+    } catch {
+      loginErr.style.color = '';
+      loginErr.textContent = 'Network error sending magic link.';
+    }
+    magicLinkBtn.disabled = false;
+    magicLinkBtn.textContent = 'Send 1-Click Magic Login Link / Code ✦';
+  });
+}
+
+if(verifyOtpBtn) {
+  verifyOtpBtn.addEventListener('click', async () => {
+    loginErr.style.color = '';
+    loginErr.textContent = '';
+    const email = (loginUser.value || '').trim();
+    const token = (otpCodeInput?.value || '').trim();
+    if(!email || !token) { loginErr.textContent = 'Enter the 6-digit code from your email.'; return; }
+    verifyOtpBtn.disabled = true;
+    verifyOtpBtn.textContent = 'Verifying...';
+    try {
+      const res = await fetch(`${VSTUDIO_BACKEND.supabaseUrl.replace(/\/$/, '')}/auth/v1/verify`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': VSTUDIO_BACKEND.supabasePublishableKey },
+        body: JSON.stringify({ email, token, type: 'email' })
+      });
+      const data = await res.json();
+      if(!res.ok || !data.access_token) {
+        loginErr.textContent = data.msg || data.error_description || 'Invalid or expired code.';
+      } else {
+        cloudToken = data.access_token;
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify({ cloudToken }));
+        showDashboard();
+      }
+    } catch {
+      loginErr.textContent = 'Network error verifying code.';
+    }
+    verifyOtpBtn.disabled = false;
+    verifyOtpBtn.textContent = 'Verify Code & Open Admin →';
+  });
+}
+
+try {
+  if(window.location.hash && window.location.hash.includes('access_token=')) {
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    const tok = params.get('access_token');
+    if(tok && isCloud) {
+      cloudToken = tok;
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({ cloudToken }));
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      showDashboard();
+    }
+  }
+  const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+  if(!cloudToken && saved && ((isCloud && saved.cloudToken) || (!isCloud && saved.local))) {
+    cloudToken = saved.cloudToken || '';
+    showDashboard();
+  }
+} catch {}
+</script>
+</body>
+</html>
